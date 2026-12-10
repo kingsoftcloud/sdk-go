@@ -10500,7 +10500,7 @@ func (c *Client) ModifyAccessGroupMemberRoleWithContext(ctx context.Context, req
 		request.Init().WithApiInfo("aicp", APIVersion, "ModifyAccessGroupMemberRole")
 	}
 	request.SetContext(ctx)
-	request.SetContentType("application/x-www-form-urlencoded")
+	request.SetContentType("application/json")
 
 	response := NewModifyAccessGroupMemberRoleResponse()
 	err, msg := c.Send(request, response)
@@ -10520,7 +10520,7 @@ func (c *Client) ModifyAccessGroupMemberRoleWithContextV2(ctx context.Context, r
 		request.Init().WithApiInfo("aicp", APIVersion, "ModifyAccessGroupMemberRole")
 	}
 	request.SetContext(ctx)
-	request.SetContentType("application/x-www-form-urlencoded")
+	request.SetContentType("application/json")
 
 	response := NewModifyAccessGroupMemberRoleResponse()
 	statusCode, msg, err := c.SendV2(request, response)
@@ -12182,6 +12182,164 @@ func (c *Client) ListComponentStatsWithContextV2(ctx context.Context, request *L
 	request.SetContentType("application/json")
 
 	response := NewListComponentStatsResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewBatchModifyQueueUserQuotaRequest() (request *BatchModifyQueueUserQuotaRequest) {
+	request = &BatchModifyQueueUserQuotaRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "BatchModifyQueueUserQuota")
+	return
+}
+
+func NewBatchModifyQueueUserQuotaResponse() (response *BatchModifyQueueUserQuotaResponse) {
+	response = &BatchModifyQueueUserQuotaResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) BatchModifyQueueUserQuota(request *BatchModifyQueueUserQuotaRequest) string {
+	return c.BatchModifyQueueUserQuotaWithContext(context.Background(), request)
+}
+
+func (c *Client) BatchModifyQueueUserQuotaSend(request *BatchModifyQueueUserQuotaRequest) (*BatchModifyQueueUserQuotaResponse, error) {
+	statusCode, msg, err := c.BatchModifyQueueUserQuotaWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct BatchModifyQueueUserQuotaResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) BatchModifyQueueUserQuotaWithContext(ctx context.Context, request *BatchModifyQueueUserQuotaRequest) string {
+	if request == nil {
+		request = NewBatchModifyQueueUserQuotaRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "BatchModifyQueueUserQuota")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewBatchModifyQueueUserQuotaResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) BatchModifyQueueUserQuotaWithContextV2(ctx context.Context, request *BatchModifyQueueUserQuotaRequest) (int, string, error) {
+	if request == nil {
+		request = NewBatchModifyQueueUserQuotaRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "BatchModifyQueueUserQuota")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewBatchModifyQueueUserQuotaResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewGetKsxcConnectionRequest() (request *GetKsxcConnectionRequest) {
+	request = &GetKsxcConnectionRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "GetKsxcConnection")
+	return
+}
+
+func NewGetKsxcConnectionResponse() (response *GetKsxcConnectionResponse) {
+	response = &GetKsxcConnectionResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) GetKsxcConnection(request *GetKsxcConnectionRequest) string {
+	return c.GetKsxcConnectionWithContext(context.Background(), request)
+}
+
+func (c *Client) GetKsxcConnectionSend(request *GetKsxcConnectionRequest) (*GetKsxcConnectionResponse, error) {
+	statusCode, msg, err := c.GetKsxcConnectionWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct GetKsxcConnectionResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) GetKsxcConnectionWithContext(ctx context.Context, request *GetKsxcConnectionRequest) string {
+	if request == nil {
+		request = NewGetKsxcConnectionRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "GetKsxcConnection")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/x-www-form-urlencoded")
+
+	response := NewGetKsxcConnectionResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) GetKsxcConnectionWithContextV2(ctx context.Context, request *GetKsxcConnectionRequest) (int, string, error) {
+	if request == nil {
+		request = NewGetKsxcConnectionRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "GetKsxcConnection")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/x-www-form-urlencoded")
+
+	response := NewGetKsxcConnectionResponse()
 	statusCode, msg, err := c.SendV2(request, response)
 	if err != nil {
 		return statusCode, "", err

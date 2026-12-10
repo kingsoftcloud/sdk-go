@@ -189,6 +189,10 @@ type CreateImageCacheImageConfigs struct {
 	CredentialUsername *string `json:"CredentialUsername,omitempty" name:"CredentialUsername"`
 	CredentialPwd      *string `json:"CredentialPwd,omitempty" name:"CredentialPwd"`
 }
+type StartSandboxInstanceSnapshotEnvs struct {
+	Key   *string `json:"Key,omitempty" name:"Key"`
+	Value *string `json:"Value,omitempty" name:"Value"`
+}
 
 type CreateSandboxTemplateRequest struct {
 	*ksyunhttp.BaseRequest
@@ -212,6 +216,7 @@ type CreateSandboxTemplateRequest struct {
 	KecConfig        *CreateSandboxTemplateKecConfig       `json:"KecConfig,omitempty" name:"KecConfig"`
 	PreheatConfig    *CreateSandboxTemplatePreheatConfig   `json:"PreheatConfig,omitempty" name:"PreheatConfig"`
 	InstanceQuota    *int                                  `json:"InstanceQuota,omitempty" name:"InstanceQuota"`
+	RuntimeBackend   *string                               `json:"RuntimeBackend,omitempty" name:"RuntimeBackend"`
 }
 
 func (r *CreateSandboxTemplateRequest) ToJsonString() string {
@@ -380,10 +385,11 @@ func (r *GetSandboxInstanceResponse) FromJsonString(s string) error {
 
 type GetSandboxInstanceListRequest struct {
 	*ksyunhttp.BaseRequest
-	TemplateId   *string `json:"TemplateId,omitempty" name:"TemplateId"`
-	TemplateName *string `json:"TemplateName,omitempty" name:"TemplateName"`
-	PageNum      *int    `json:"PageNum,omitempty" name:"PageNum"`
-	PageSize     *int    `json:"PageSize,omitempty" name:"PageSize"`
+	TemplateId     *string `json:"TemplateId,omitempty" name:"TemplateId"`
+	TemplateName   *string `json:"TemplateName,omitempty" name:"TemplateName"`
+	PageNum        *int    `json:"PageNum,omitempty" name:"PageNum"`
+	PageSize       *int    `json:"PageSize,omitempty" name:"PageSize"`
+	RuntimeBackend *string `json:"RuntimeBackend,omitempty" name:"RuntimeBackend"`
 }
 
 func (r *GetSandboxInstanceListRequest) ToJsonString() string {
@@ -427,6 +433,7 @@ type GetSandboxInstanceListResponse struct {
 					ReadOnly       *bool   `json:"ReadOnly" name:"ReadOnly"`
 				} `json:"KpfsMountPoints" name:"KpfsMountPoints"`
 			} `json:"KpfsMountConfig"`
+			RuntimeBackend *string `json:"RuntimeBackend" name:"RuntimeBackend"`
 		} `json:"InstanceSet" name:"InstanceSet"`
 		TotalCount *int    `json:"TotalCount" name:"TotalCount"`
 		NextToken  *string `json:"NextToken" name:"NextToken"`
@@ -447,10 +454,11 @@ func (r *GetSandboxInstanceListResponse) FromJsonString(s string) error {
 
 type GetSandboxTemplateListRequest struct {
 	*ksyunhttp.BaseRequest
-	TemplateType *string `json:"TemplateType,omitempty" name:"TemplateType"`
-	TemplateName *string `json:"TemplateName,omitempty" name:"TemplateName"`
-	PageNum      *int    `json:"PageNum,omitempty" name:"PageNum"`
-	PageSize     *int    `json:"PageSize,omitempty" name:"PageSize"`
+	TemplateType   *string `json:"TemplateType,omitempty" name:"TemplateType"`
+	TemplateName   *string `json:"TemplateName,omitempty" name:"TemplateName"`
+	PageNum        *int    `json:"PageNum,omitempty" name:"PageNum"`
+	PageSize       *int    `json:"PageSize,omitempty" name:"PageSize"`
+	RuntimeBackend *string `json:"RuntimeBackend,omitempty" name:"RuntimeBackend"`
 }
 
 func (r *GetSandboxTemplateListRequest) ToJsonString() string {
@@ -481,6 +489,7 @@ type GetSandboxTemplateListResponse struct {
 		PageNum    *int `json:"PageNum" name:"PageNum"`
 		PageSize   *int `json:"PageSize" name:"PageSize"`
 	} `json:"Data"`
+	RuntimeBackend *string `json:"RuntimeBackend" name:"RuntimeBackend"`
 }
 
 func (r *GetSandboxTemplateListResponse) ToJsonString() string {
@@ -518,6 +527,7 @@ type StartSandboxInstanceResponse struct {
 		Token      *string `json:"Token" name:"Token"`
 		Timeout    *int    `json:"Timeout" name:"Timeout"`
 	} `json:"Data"`
+	RuntimeBackend *string `json:"RuntimeBackend" name:"RuntimeBackend"`
 }
 
 func (r *StartSandboxInstanceResponse) ToJsonString() string {
@@ -654,6 +664,7 @@ type GetSandboxTemplateResponse struct {
 			} `json:"InstanceSpecs"`
 		} `json:"KecConfig" name:"KecConfig"`
 	} `json:"Data"`
+	RuntimeBackend *string `json:"RuntimeBackend" name:"RuntimeBackend"`
 }
 
 func (r *GetSandboxTemplateResponse) ToJsonString() string {
@@ -831,6 +842,246 @@ func (r *DeleteImageCacheResponse) ToJsonString() string {
 }
 
 func (r *DeleteImageCacheResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type CreateSandboxSnapshotRequest struct {
+	*ksyunhttp.BaseRequest
+	InstanceId    *string `json:"InstanceId,omitempty" name:"InstanceId"`
+	InstanceQuota *int    `json:"InstanceQuota,omitempty" name:"InstanceQuota"`
+}
+
+func (r *CreateSandboxSnapshotRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type CreateSandboxSnapshotResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Data      struct {
+		SnapshotId     *string `json:"SnapshotId" name:"SnapshotId"`
+		SnapshotName   *string `json:"SnapshotName" name:"SnapshotName"`
+		InstanceId     *string `json:"InstanceId" name:"InstanceId"`
+		TemplateId     *string `json:"TemplateId" name:"TemplateId"`
+		Status         *string `json:"Status" name:"Status"`
+		CreatedAt      *string `json:"CreatedAt" name:"CreatedAt"`
+		RuntimeBackend *string `json:"RuntimeBackend" name:"RuntimeBackend"`
+		InstanceQuota  *int    `json:"InstanceQuota" name:"InstanceQuota"`
+	} `json:"Data"`
+}
+
+func (r *CreateSandboxSnapshotResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *CreateSandboxSnapshotResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DeleteSandboxSnapshotRequest struct {
+	*ksyunhttp.BaseRequest
+	SnapshotId *string `json:"SnapshotId,omitempty" name:"SnapshotId"`
+}
+
+func (r *DeleteSandboxSnapshotRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type DeleteSandboxSnapshotResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Data      struct {
+		SnapshotId *string `json:"SnapshotId" name:"SnapshotId"`
+	} `json:"Data"`
+}
+
+func (r *DeleteSandboxSnapshotResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *DeleteSandboxSnapshotResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type UpdateSandboxSnapshotRequest struct {
+	*ksyunhttp.BaseRequest
+	SnapshotId    *string `json:"SnapshotId,omitempty" name:"SnapshotId"`
+	InstanceQuota *int    `json:"InstanceQuota,omitempty" name:"InstanceQuota"`
+}
+
+func (r *UpdateSandboxSnapshotRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type UpdateSandboxSnapshotResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Data      struct {
+		SnapshotId     *string `json:"SnapshotId" name:"SnapshotId"`
+		SnapshotName   *string `json:"SnapshotName" name:"SnapshotName"`
+		InstanceId     *string `json:"InstanceId" name:"InstanceId"`
+		TemplateId     *string `json:"TemplateId" name:"TemplateId"`
+		Status         *string `json:"Status" name:"Status"`
+		InstanceQuota  *int    `json:"InstanceQuota" name:"InstanceQuota"`
+		SandboxCount   *int    `json:"SandboxCount" name:"SandboxCount"`
+		CreatedAt      *string `json:"CreatedAt" name:"CreatedAt"`
+		RuntimeBackend *string `json:"RuntimeBackend" name:"RuntimeBackend"`
+	} `json:"Data"`
+}
+
+func (r *UpdateSandboxSnapshotResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *UpdateSandboxSnapshotResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type GetSnapshotSourceInstanceRequest struct {
+	*ksyunhttp.BaseRequest
+	SnapshotId *string `json:"SnapshotId,omitempty" name:"SnapshotId"`
+}
+
+func (r *GetSnapshotSourceInstanceRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type GetSnapshotSourceInstanceResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Data      struct {
+		InstanceId     *string `json:"InstanceId" name:"InstanceId"`
+		TemplateId     *string `json:"TemplateId" name:"TemplateId"`
+		CreateTime     *string `json:"CreateTime" name:"CreateTime"`
+		TemplateConfig struct {
+			TemplateName     *string  `json:"TemplateName" name:"TemplateName"`
+			TemplateType     *string  `json:"TemplateType" name:"TemplateType"`
+			TemplateCategory *string  `json:"TemplateCategory" name:"TemplateCategory"`
+			RuntimeBackend   *string  `json:"RuntimeBackend" name:"RuntimeBackend"`
+			ImageSource      *string  `json:"ImageSource" name:"ImageSource"`
+			ImageUrl         *string  `json:"ImageUrl" name:"ImageUrl"`
+			ImageTag         *string  `json:"ImageTag" name:"ImageTag"`
+			ImageSize        *float64 `json:"ImageSize" name:"ImageSize"`
+			ListenPorts      []*int   `json:"ListenPorts" name:"ListenPorts"`
+			NetworkConfig    struct {
+				PublicNetworkEnable  *bool `json:"PublicNetworkEnable" name:"PublicNetworkEnable"`
+				PrivateNetworkEnable *bool `json:"PrivateNetworkEnable" name:"PrivateNetworkEnable"`
+			} `json:"NetworkConfig"`
+		} `json:"TemplateConfig" name:"TemplateConfig"`
+		SandboxConfig struct {
+			Cpu      *int `json:"Cpu" name:"Cpu"`
+			Memory   *int `json:"Memory" name:"Memory"`
+			DiskSize *int `json:"DiskSize" name:"DiskSize"`
+			Envs     []struct {
+				Key   *string `json:"Key" name:"Key"`
+				Value *string `json:"Value" name:"Value"`
+			} `json:"Envs"`
+			Ks3MountConfig struct {
+			} `json:"Ks3MountConfig"`
+			KpfsMountConfig struct {
+			} `json:"KpfsMountConfig"`
+		} `json:"SandboxConfig" name:"SandboxConfig"`
+	} `json:"Data"`
+}
+
+func (r *GetSnapshotSourceInstanceResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *GetSnapshotSourceInstanceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type StartSandboxInstanceSnapshotRequest struct {
+	*ksyunhttp.BaseRequest
+	SnapshotId *string                             `json:"SnapshotId,omitempty" name:"SnapshotId"`
+	Timeout    *int                                `json:"Timeout,omitempty" name:"Timeout"`
+	Envs       []*StartSandboxInstanceSnapshotEnvs `json:"Envs,omitempty" name:"Envs"`
+}
+
+func (r *StartSandboxInstanceSnapshotRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type StartSandboxInstanceSnapshotResponse struct {
+	*ksyunhttp.BaseResponse
+}
+
+func (r *StartSandboxInstanceSnapshotResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *StartSandboxInstanceSnapshotResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type PauseSandboxInstanceRequest struct {
+	*ksyunhttp.BaseRequest
+	InstanceId *string `json:"InstanceId,omitempty" name:"InstanceId"`
+}
+
+func (r *PauseSandboxInstanceRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type PauseSandboxInstanceResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Data      struct {
+		InstanceId     *string `json:"InstanceId" name:"InstanceId"`
+		Status         *string `json:"Status" name:"Status"`
+		RuntimeBackend *string `json:"RuntimeBackend" name:"RuntimeBackend"`
+	} `json:"Data"`
+}
+
+func (r *PauseSandboxInstanceResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *PauseSandboxInstanceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type ResumeSandboxInstanceRequest struct {
+	*ksyunhttp.BaseRequest
+	InstanceId *string `json:"InstanceId,omitempty" name:"InstanceId"`
+	Timeout    *int    `json:"Timeout,omitempty" name:"Timeout"`
+}
+
+func (r *ResumeSandboxInstanceRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type ResumeSandboxInstanceResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Data      struct {
+		InstanceId     *string `json:"InstanceId" name:"InstanceId"`
+		Status         *string `json:"Status" name:"Status"`
+		Timeout        *int    `json:"Timeout" name:"Timeout"`
+		RuntimeBackend *string `json:"RuntimeBackend" name:"RuntimeBackend"`
+	} `json:"Data"`
+}
+
+func (r *ResumeSandboxInstanceResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *ResumeSandboxInstanceResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 

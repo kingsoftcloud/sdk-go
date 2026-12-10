@@ -42,6 +42,11 @@ type CreateTrainJobDeviceHealthCheckConfig struct {
 	CheckTiming  *string `json:"CheckTiming,omitempty" name:"CheckTiming"`
 	MaxCheckTime *int64  `json:"MaxCheckTime,omitempty" name:"MaxCheckTime"`
 }
+type CreateTrainJobSelfHealingConfigs struct {
+	Triggers        []*string `json:"Triggers,omitempty" name:"Triggers"`
+	Interval        *int      `json:"Interval,omitempty" name:"Interval"`
+	MaxRestartCount *int      `json:"MaxRestartCount,omitempty" name:"MaxRestartCount"`
+}
 type DescribeTrainJobsFilter struct {
 	Name  *string   `json:"Name,omitempty" name:"Name"`
 	Value []*string `json:"Value,omitempty" name:"Value"`
@@ -72,7 +77,6 @@ type CreateTrainJobRequest struct {
 	QueueName               *string                                `json:"QueueName,omitempty" name:"QueueName"`
 	Framework               *string                                `json:"Framework,omitempty" name:"Framework"`
 	AccessType              *string                                `json:"AccessType,omitempty" name:"AccessType"`
-	SelfHealing             *bool                                  `json:"SelfHealing,omitempty" name:"SelfHealing"`
 	MaxRuntimeHour          *int64                                 `json:"MaxRuntimeHour,omitempty" name:"MaxRuntimeHour"`
 	JobRunOnCPU             *bool                                  `json:"JobRunOnCPU,omitempty" name:"JobRunOnCPU"`
 	SupportTensorboard      *bool                                  `json:"SupportTensorboard,omitempty" name:"SupportTensorboard"`
@@ -85,6 +89,8 @@ type CreateTrainJobRequest struct {
 	EntryPointCommand       *string                                `json:"EntryPointCommand,omitempty" name:"EntryPointCommand"`
 	UseIdleResource         *bool                                  `json:"UseIdleResource,omitempty" name:"UseIdleResource"`
 	EnableRDMADepsCheck     *bool                                  `json:"EnableRDMADepsCheck,omitempty" name:"EnableRDMADepsCheck"`
+	SelfHealing             *bool                                  `json:"SelfHealing,omitempty" name:"SelfHealing"`
+	SelfHealingConfigs      *CreateTrainJobSelfHealingConfigs      `json:"SelfHealingConfigs,omitempty" name:"SelfHealingConfigs"`
 }
 
 func (r *CreateTrainJobRequest) ToJsonString() string {
@@ -119,6 +125,7 @@ type DescribeTrainJobsRequest struct {
 	UseIdleResource *bool                      `json:"UseIdleResource,omitempty" name:"UseIdleResource"`
 	SortKey         *string                    `json:"SortKey,omitempty" name:"SortKey"`
 	Sort            *string                    `json:"Sort,omitempty" name:"Sort"`
+	Scope           *string                    `json:"Scope,omitempty" name:"Scope"`
 }
 
 func (r *DescribeTrainJobsRequest) ToJsonString() string {
@@ -202,7 +209,16 @@ type DescribeTrainJobsResponse struct {
 		RuntimeEnv        *string `json:"RuntimeEnv" name:"RuntimeEnv"`
 		EntryPointCommand *string `json:"EntryPointCommand" name:"EntryPointCommand"`
 		UseIdleResource   *bool   `json:"UseIdleResource" name:"UseIdleResource"`
+		Deleted           *bool   `json:"Deleted" name:"Deleted"`
+		DeleteTime        *string `json:"DeleteTime" name:"DeleteTime"`
+		KceVersion        *string `json:"KceVersion" name:"KceVersion"`
 	} `json:"TrainJobSet"`
+	SelfHealingConfigs struct {
+		Triggers            []*string `json:"Triggers" name:"Triggers"`
+		Interval            *int      `json:"Interval" name:"Interval"`
+		MaxRestartCount     *int      `json:"MaxRestartCount" name:"MaxRestartCount"`
+		CurrentRestartCount *int      `json:"CurrentRestartCount" name:"CurrentRestartCount"`
+	} `json:"SelfHealingConfigs"`
 }
 
 func (r *DescribeTrainJobsResponse) ToJsonString() string {

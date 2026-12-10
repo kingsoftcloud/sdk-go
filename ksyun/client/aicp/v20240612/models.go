@@ -483,6 +483,18 @@ type CreateUsageDownloadTaskFilter struct {
 	KeyId      []*string `json:"KeyId,omitempty" name:"KeyId"`
 	ProjectId  []*string `json:"ProjectId,omitempty" name:"ProjectId"`
 }
+type BatchModifyQueueUserQuotaQuotaItemsAbsoluteLimit struct {
+	CPUNum    *int `json:"CPUNum,omitempty" name:"CPUNum"`
+	GPUNum    *int `json:"GPUNum,omitempty" name:"GPUNum"`
+	MemoryNum *int `json:"MemoryNum,omitempty" name:"MemoryNum"`
+	VolumeNum *int `json:"VolumeNum,omitempty" name:"VolumeNum"`
+}
+type BatchModifyQueueUserQuotaQuotaItems struct {
+	SubAccountId  *string                                           `json:"SubAccountId,omitempty" name:"SubAccountId"`
+	LimitMode     *string                                           `json:"LimitMode,omitempty" name:"LimitMode"`
+	PercentLimit  *int                                              `json:"PercentLimit,omitempty" name:"PercentLimit"`
+	AbsoluteLimit *BatchModifyQueueUserQuotaQuotaItemsAbsoluteLimit `json:"AbsoluteLimit,omitempty" name:"AbsoluteLimit"`
+}
 
 type CreateResourcePoolRequest struct {
 	*ksyunhttp.BaseRequest
@@ -501,6 +513,7 @@ type CreateResourcePoolRequest struct {
 	VolumeChargeType      *string   `json:"VolumeChargeType,omitempty" name:"VolumeChargeType"`
 	ProjectId             *string   `json:"ProjectId,omitempty" name:"ProjectId"`
 	VolumeQuota           *int      `json:"VolumeQuota,omitempty" name:"VolumeQuota"`
+	KceVersion            *string   `json:"KceVersion,omitempty" name:"KceVersion"`
 }
 
 func (r *CreateResourcePoolRequest) ToJsonString() string {
@@ -804,6 +817,7 @@ type DescribeNotebooksRequest struct {
 	Filter       []*DescribeNotebooksFilter `json:"Filter,omitempty" name:"Filter"`
 	QueueId      *string                    `json:"QueueId,omitempty" name:"QueueId"`
 	EnableVolume *bool                      `json:"EnableVolume,omitempty" name:"EnableVolume"`
+	Scope        *string                    `json:"Scope,omitempty" name:"Scope"`
 }
 
 func (r *DescribeNotebooksRequest) ToJsonString() string {
@@ -891,6 +905,9 @@ type DescribeNotebooksResponse struct {
 			Name  *string `json:"Name" name:"Name"`
 			Value *string `json:"Value" name:"Value"`
 		} `json:"Envs" name:"Envs"`
+		Deleted    *bool   `json:"Deleted" name:"Deleted"`
+		DeleteTime *string `json:"DeleteTime" name:"DeleteTime"`
+		KceVersion *string `json:"KceVersion" name:"KceVersion"`
 	} `json:"Notebooks"`
 	TotalCount *int `json:"TotalCount" name:"TotalCount"`
 	Page       *int `json:"Page" name:"Page"`
@@ -2035,33 +2052,49 @@ type QueryTokenDataResponse struct {
 	SumOutputToken *int64  `json:"SumOutputToken" name:"SumOutputToken"`
 	SumTotalToken  *int64  `json:"SumTotalToken" name:"SumTotalToken"`
 	Data           []struct {
-		Model               *string `json:"Model" name:"Model"`
-		InputToken          *int64  `json:"InputToken" name:"InputToken"`
-		OutputToken         *int64  `json:"OutputToken" name:"OutputToken"`
-		TotalToken          *int64  `json:"TotalToken" name:"TotalToken"`
-		TotalCacheToken     *int64  `json:"TotalCacheToken" name:"TotalCacheToken"`
-		TotalCacheMissToken *int64  `json:"TotalCacheMissToken" name:"TotalCacheMissToken"`
-		TotalWebSearch      *int64  `json:"TotalWebSearch" name:"TotalWebSearch"`
-		TotalImageCount     *int64  `json:"TotalImageCount" name:"TotalImageCount"`
-		TotalVideoDuration  *int64  `json:"TotalVideoDuration" name:"TotalVideoDuration"`
-		TotalWebParser      *int64  `json:"TotalWebParser" name:"TotalWebParser"`
-		GroupByValue        *string `json:"GroupByValue" name:"GroupByValue"`
+		Model                      *string  `json:"Model" name:"Model"`
+		InputToken                 *int64   `json:"InputToken" name:"InputToken"`
+		OutputToken                *int64   `json:"OutputToken" name:"OutputToken"`
+		TotalToken                 *int64   `json:"TotalToken" name:"TotalToken"`
+		TotalCacheToken            *int64   `json:"TotalCacheToken" name:"TotalCacheToken"`
+		TotalCacheMissToken        *int64   `json:"TotalCacheMissToken" name:"TotalCacheMissToken"`
+		TotalWebSearch             *int64   `json:"TotalWebSearch" name:"TotalWebSearch"`
+		TotalImageCount            *int64   `json:"TotalImageCount" name:"TotalImageCount"`
+		TotalVideoDuration         *int64   `json:"TotalVideoDuration" name:"TotalVideoDuration"`
+		TotalWebParser             *int64   `json:"TotalWebParser" name:"TotalWebParser"`
+		GroupByValue               *string  `json:"GroupByValue" name:"GroupByValue"`
+		TotalInputImageCount       *int64   `json:"TotalInputImageCount" name:"TotalInputImageCount"`
+		TotalVideoDuration         *float64 `json:"TotalVideoDuration" name:"TotalVideoDuration"`
+		TotalCacheAudioToken       *int64   `json:"TotalCacheAudioToken" name:"TotalCacheAudioToken"`
+		TotalCacheImageToken       *int64   `json:"TotalCacheImageToken" name:"TotalCacheImageToken"`
+		TotalEphemeralCacheToken   *int64   `json:"TotalEphemeralCacheToken" name:"TotalEphemeralCacheToken"`
+		TotalCacheMissAudioToken   *int64   `json:"TotalCacheMissAudioToken" name:"TotalCacheMissAudioToken"`
+		TotalCacheMissImageToken   *int64   `json:"TotalCacheMissImageToken" name:"TotalCacheMissImageToken"`
+		TotalVoiceWordCount        *int64   `json:"TotalVoiceWordCount" name:"TotalVoiceWordCount"`
+		TotalImageOutputToken      *int64   `json:"TotalImageOutputToken" name:"TotalImageOutputToken"`
+		TotalTextOutputToken       *int64   `json:"TotalTextOutputToken" name:"TotalTextOutputToken"`
+		TotalCreationCache5mToken  *int64   `json:"TotalCreationCache5mToken" name:"TotalCreationCache5mToken"`
+		TotalCreationCache1hToken  *int64   `json:"TotalCreationCache1hToken" name:"TotalCreationCache1hToken"`
+		TotalCreationCache30mToken *int64   `json:"TotalCreationCache30mToken" name:"TotalCreationCache30mToken"`
+		TotalCreationCache12hToken *int64   `json:"TotalCreationCache12hToken" name:"TotalCreationCache12hToken"`
 	} `json:"Data"`
-	SumTotalCacheToken           *int64 `json:"SumTotalCacheToken" name:"SumTotalCacheToken"`
-	SumTotalCacheMissToken       *int64 `json:"SumTotalCacheMissToken" name:"SumTotalCacheMissToken"`
-	SumTotalWebSearch            *int64 `json:"SumTotalWebSearch" name:"SumTotalWebSearch"`
-	SumTotalImageCount           *int64 `json:"SumTotalImageCount" name:"SumTotalImageCount"`
-	SumTotalVideoDuration        *int64 `json:"SumTotalVideoDuration" name:"SumTotalVideoDuration"`
-	SumTotalWebParser            *int64 `json:"SumTotalWebParser" name:"SumTotalWebParser"`
-	SumTotalCacheAudioToken      *int64 `json:"SumTotalCacheAudioToken" name:"SumTotalCacheAudioToken"`
-	SumTotalCacheImageToken      *int64 `json:"SumTotalCacheImageToken" name:"SumTotalCacheImageToken"`
-	SumTotalEphemeralCacheToken  *int64 `json:"SumTotalEphemeralCacheToken" name:"SumTotalEphemeralCacheToken"`
-	SumTotalCacheMissAudioToken  *int64 `json:"SumTotalCacheMissAudioToken" name:"SumTotalCacheMissAudioToken"`
-	SumTotalCacheMissImageToken  *int64 `json:"SumTotalCacheMissImageToken" name:"SumTotalCacheMissImageToken"`
-	SumTotalVoiceWordCount       *int64 `json:"SumTotalVoiceWordCount" name:"SumTotalVoiceWordCount"`
-	SumTotalImageOutputToken     *int64 `json:"SumTotalImageOutputToken" name:"SumTotalImageOutputToken"`
-	SumTotalCreationCache5mToken *int64 `json:"SumTotalCreationCache5mToken" name:"SumTotalCreationCache5mToken"`
-	SumTotalCreationCache1hToken *int64 `json:"SumTotalCreationCache1hToken" name:"SumTotalCreationCache1hToken"`
+	SumTotalCacheToken            *int64 `json:"SumTotalCacheToken" name:"SumTotalCacheToken"`
+	SumTotalCacheMissToken        *int64 `json:"SumTotalCacheMissToken" name:"SumTotalCacheMissToken"`
+	SumTotalWebSearch             *int64 `json:"SumTotalWebSearch" name:"SumTotalWebSearch"`
+	SumTotalImageCount            *int64 `json:"SumTotalImageCount" name:"SumTotalImageCount"`
+	SumTotalVideoDuration         *int64 `json:"SumTotalVideoDuration" name:"SumTotalVideoDuration"`
+	SumTotalWebParser             *int64 `json:"SumTotalWebParser" name:"SumTotalWebParser"`
+	SumTotalCacheAudioToken       *int64 `json:"SumTotalCacheAudioToken" name:"SumTotalCacheAudioToken"`
+	SumTotalCacheImageToken       *int64 `json:"SumTotalCacheImageToken" name:"SumTotalCacheImageToken"`
+	SumTotalEphemeralCacheToken   *int64 `json:"SumTotalEphemeralCacheToken" name:"SumTotalEphemeralCacheToken"`
+	SumTotalCacheMissAudioToken   *int64 `json:"SumTotalCacheMissAudioToken" name:"SumTotalCacheMissAudioToken"`
+	SumTotalCacheMissImageToken   *int64 `json:"SumTotalCacheMissImageToken" name:"SumTotalCacheMissImageToken"`
+	SumTotalVoiceWordCount        *int64 `json:"SumTotalVoiceWordCount" name:"SumTotalVoiceWordCount"`
+	SumTotalImageOutputToken      *int64 `json:"SumTotalImageOutputToken" name:"SumTotalImageOutputToken"`
+	SumTotalCreationCache5mToken  *int64 `json:"SumTotalCreationCache5mToken" name:"SumTotalCreationCache5mToken"`
+	SumTotalCreationCache1hToken  *int64 `json:"SumTotalCreationCache1hToken" name:"SumTotalCreationCache1hToken"`
+	SumTotalCreationCache30mToken *int64 `json:"SumTotalCreationCache30mToken" name:"SumTotalCreationCache30mToken"`
+	SumTotalCreationCache12hToken *int64 `json:"SumTotalCreationCache12hToken" name:"SumTotalCreationCache12hToken"`
 }
 
 func (r *QueryTokenDataResponse) ToJsonString() string {
@@ -2643,6 +2676,7 @@ type DescribeInferencesRequest struct {
 	*ksyunhttp.BaseRequest
 	InferenceId []*string                   `json:"InferenceId,omitempty" name:"InferenceId"`
 	Filter      []*DescribeInferencesFilter `json:"Filter,omitempty" name:"Filter"`
+	Scope       *string                     `json:"Scope,omitempty" name:"Scope"`
 	PageSize    *int                        `json:"PageSize,omitempty" name:"PageSize"`
 	Page        *int                        `json:"Page,omitempty" name:"Page"`
 }
@@ -2719,6 +2753,8 @@ type DescribeInferencesResponse struct {
 		HostNetworkEnabled   *bool   `json:"HostNetworkEnabled" name:"HostNetworkEnabled"`
 		ConsistentHashEnable *bool   `json:"ConsistentHashEnable" name:"ConsistentHashEnable"`
 		ConsistentHashHeader *string `json:"ConsistentHashHeader" name:"ConsistentHashHeader"`
+		Deleted              *bool   `json:"Deleted" name:"Deleted"`
+		DeleteTime           *string `json:"DeleteTime" name:"DeleteTime"`
 	} `json:"InferenceSet"`
 }
 
@@ -3027,6 +3063,7 @@ type DescribeResourcePoolsResponse struct {
 		VolumeChargeType      *string   `json:"VolumeChargeType" name:"VolumeChargeType"`
 		VolumeQuota           *int      `json:"VolumeQuota" name:"VolumeQuota"`
 		VolumeAllocated       *int      `json:"VolumeAllocated" name:"VolumeAllocated"`
+		KceVersion            *string   `json:"KceVersion" name:"KceVersion"`
 	} `json:"ResourcePoolSet"`
 	TotalCount *int    `json:"TotalCount" name:"TotalCount"`
 	PageSize   *int    `json:"PageSize" name:"PageSize"`
@@ -5604,7 +5641,7 @@ func (r *RemoveAccessGroupMembersResponse) FromJsonString(s string) error {
 type ModifyAccessGroupMemberRoleRequest struct {
 	*ksyunhttp.BaseRequest
 	AccessGroupId *string `json:"AccessGroupId,omitempty" name:"AccessGroupId"`
-	UserId        *string `json:"UserId,omitempty" name:"UserId"`
+	KsyunUserId   *string `json:"KsyunUserId,omitempty" name:"KsyunUserId"`
 	Permission    *string `json:"Permission,omitempty" name:"Permission"`
 }
 
@@ -6243,5 +6280,53 @@ func (r *ListComponentStatsResponse) ToJsonString() string {
 }
 
 func (r *ListComponentStatsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type BatchModifyQueueUserQuotaRequest struct {
+	*ksyunhttp.BaseRequest
+	QueueId    *string                                `json:"QueueId,omitempty" name:"QueueId"`
+	QuotaItems []*BatchModifyQueueUserQuotaQuotaItems `json:"QuotaItems,omitempty" name:"QuotaItems"`
+}
+
+func (r *BatchModifyQueueUserQuotaRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type BatchModifyQueueUserQuotaResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	QueueId   *string `json:"QueueId" name:"QueueId"`
+}
+
+func (r *BatchModifyQueueUserQuotaResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *BatchModifyQueueUserQuotaResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type GetKsxcConnectionRequest struct {
+	*ksyunhttp.BaseRequest
+}
+
+func (r *GetKsxcConnectionRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type GetKsxcConnectionResponse struct {
+	*ksyunhttp.BaseResponse
+}
+
+func (r *GetKsxcConnectionResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *GetKsxcConnectionResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }

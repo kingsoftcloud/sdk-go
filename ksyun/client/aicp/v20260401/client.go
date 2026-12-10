@@ -1128,6 +1128,559 @@ func (c *Client) DeleteImageCacheWithContextV2(ctx context.Context, request *Del
 	}
 	return statusCode, msg, nil
 }
+func NewCreateSandboxSnapshotRequest() (request *CreateSandboxSnapshotRequest) {
+	request = &CreateSandboxSnapshotRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "CreateSandboxSnapshot")
+	return
+}
+
+func NewCreateSandboxSnapshotResponse() (response *CreateSandboxSnapshotResponse) {
+	response = &CreateSandboxSnapshotResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) CreateSandboxSnapshot(request *CreateSandboxSnapshotRequest) string {
+	return c.CreateSandboxSnapshotWithContext(context.Background(), request)
+}
+
+func (c *Client) CreateSandboxSnapshotSend(request *CreateSandboxSnapshotRequest) (*CreateSandboxSnapshotResponse, error) {
+	statusCode, msg, err := c.CreateSandboxSnapshotWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct CreateSandboxSnapshotResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) CreateSandboxSnapshotWithContext(ctx context.Context, request *CreateSandboxSnapshotRequest) string {
+	if request == nil {
+		request = NewCreateSandboxSnapshotRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "CreateSandboxSnapshot")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewCreateSandboxSnapshotResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) CreateSandboxSnapshotWithContextV2(ctx context.Context, request *CreateSandboxSnapshotRequest) (int, string, error) {
+	if request == nil {
+		request = NewCreateSandboxSnapshotRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "CreateSandboxSnapshot")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewCreateSandboxSnapshotResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewDeleteSandboxSnapshotRequest() (request *DeleteSandboxSnapshotRequest) {
+	request = &DeleteSandboxSnapshotRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "DeleteSandboxSnapshot")
+	return
+}
+
+func NewDeleteSandboxSnapshotResponse() (response *DeleteSandboxSnapshotResponse) {
+	response = &DeleteSandboxSnapshotResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) DeleteSandboxSnapshot(request *DeleteSandboxSnapshotRequest) string {
+	return c.DeleteSandboxSnapshotWithContext(context.Background(), request)
+}
+
+func (c *Client) DeleteSandboxSnapshotSend(request *DeleteSandboxSnapshotRequest) (*DeleteSandboxSnapshotResponse, error) {
+	statusCode, msg, err := c.DeleteSandboxSnapshotWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct DeleteSandboxSnapshotResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) DeleteSandboxSnapshotWithContext(ctx context.Context, request *DeleteSandboxSnapshotRequest) string {
+	if request == nil {
+		request = NewDeleteSandboxSnapshotRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DeleteSandboxSnapshot")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDeleteSandboxSnapshotResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) DeleteSandboxSnapshotWithContextV2(ctx context.Context, request *DeleteSandboxSnapshotRequest) (int, string, error) {
+	if request == nil {
+		request = NewDeleteSandboxSnapshotRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DeleteSandboxSnapshot")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDeleteSandboxSnapshotResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewUpdateSandboxSnapshotRequest() (request *UpdateSandboxSnapshotRequest) {
+	request = &UpdateSandboxSnapshotRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "UpdateSandboxSnapshot")
+	return
+}
+
+func NewUpdateSandboxSnapshotResponse() (response *UpdateSandboxSnapshotResponse) {
+	response = &UpdateSandboxSnapshotResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) UpdateSandboxSnapshot(request *UpdateSandboxSnapshotRequest) string {
+	return c.UpdateSandboxSnapshotWithContext(context.Background(), request)
+}
+
+func (c *Client) UpdateSandboxSnapshotSend(request *UpdateSandboxSnapshotRequest) (*UpdateSandboxSnapshotResponse, error) {
+	statusCode, msg, err := c.UpdateSandboxSnapshotWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct UpdateSandboxSnapshotResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) UpdateSandboxSnapshotWithContext(ctx context.Context, request *UpdateSandboxSnapshotRequest) string {
+	if request == nil {
+		request = NewUpdateSandboxSnapshotRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "UpdateSandboxSnapshot")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewUpdateSandboxSnapshotResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) UpdateSandboxSnapshotWithContextV2(ctx context.Context, request *UpdateSandboxSnapshotRequest) (int, string, error) {
+	if request == nil {
+		request = NewUpdateSandboxSnapshotRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "UpdateSandboxSnapshot")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewUpdateSandboxSnapshotResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewGetSnapshotSourceInstanceRequest() (request *GetSnapshotSourceInstanceRequest) {
+	request = &GetSnapshotSourceInstanceRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "GetSnapshotSourceInstance")
+	return
+}
+
+func NewGetSnapshotSourceInstanceResponse() (response *GetSnapshotSourceInstanceResponse) {
+	response = &GetSnapshotSourceInstanceResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) GetSnapshotSourceInstance(request *GetSnapshotSourceInstanceRequest) string {
+	return c.GetSnapshotSourceInstanceWithContext(context.Background(), request)
+}
+
+func (c *Client) GetSnapshotSourceInstanceSend(request *GetSnapshotSourceInstanceRequest) (*GetSnapshotSourceInstanceResponse, error) {
+	statusCode, msg, err := c.GetSnapshotSourceInstanceWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct GetSnapshotSourceInstanceResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) GetSnapshotSourceInstanceWithContext(ctx context.Context, request *GetSnapshotSourceInstanceRequest) string {
+	if request == nil {
+		request = NewGetSnapshotSourceInstanceRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "GetSnapshotSourceInstance")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/x-www-form-urlencoded")
+
+	response := NewGetSnapshotSourceInstanceResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) GetSnapshotSourceInstanceWithContextV2(ctx context.Context, request *GetSnapshotSourceInstanceRequest) (int, string, error) {
+	if request == nil {
+		request = NewGetSnapshotSourceInstanceRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "GetSnapshotSourceInstance")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/x-www-form-urlencoded")
+
+	response := NewGetSnapshotSourceInstanceResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewStartSandboxInstanceSnapshotRequest() (request *StartSandboxInstanceSnapshotRequest) {
+	request = &StartSandboxInstanceSnapshotRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "StartSandboxInstanceSnapshot")
+	return
+}
+
+func NewStartSandboxInstanceSnapshotResponse() (response *StartSandboxInstanceSnapshotResponse) {
+	response = &StartSandboxInstanceSnapshotResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) StartSandboxInstanceSnapshot(request *StartSandboxInstanceSnapshotRequest) string {
+	return c.StartSandboxInstanceSnapshotWithContext(context.Background(), request)
+}
+
+func (c *Client) StartSandboxInstanceSnapshotSend(request *StartSandboxInstanceSnapshotRequest) (*StartSandboxInstanceSnapshotResponse, error) {
+	statusCode, msg, err := c.StartSandboxInstanceSnapshotWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct StartSandboxInstanceSnapshotResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) StartSandboxInstanceSnapshotWithContext(ctx context.Context, request *StartSandboxInstanceSnapshotRequest) string {
+	if request == nil {
+		request = NewStartSandboxInstanceSnapshotRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "StartSandboxInstanceSnapshot")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewStartSandboxInstanceSnapshotResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) StartSandboxInstanceSnapshotWithContextV2(ctx context.Context, request *StartSandboxInstanceSnapshotRequest) (int, string, error) {
+	if request == nil {
+		request = NewStartSandboxInstanceSnapshotRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "StartSandboxInstanceSnapshot")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewStartSandboxInstanceSnapshotResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewPauseSandboxInstanceRequest() (request *PauseSandboxInstanceRequest) {
+	request = &PauseSandboxInstanceRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "PauseSandboxInstance")
+	return
+}
+
+func NewPauseSandboxInstanceResponse() (response *PauseSandboxInstanceResponse) {
+	response = &PauseSandboxInstanceResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) PauseSandboxInstance(request *PauseSandboxInstanceRequest) string {
+	return c.PauseSandboxInstanceWithContext(context.Background(), request)
+}
+
+func (c *Client) PauseSandboxInstanceSend(request *PauseSandboxInstanceRequest) (*PauseSandboxInstanceResponse, error) {
+	statusCode, msg, err := c.PauseSandboxInstanceWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct PauseSandboxInstanceResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) PauseSandboxInstanceWithContext(ctx context.Context, request *PauseSandboxInstanceRequest) string {
+	if request == nil {
+		request = NewPauseSandboxInstanceRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "PauseSandboxInstance")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewPauseSandboxInstanceResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) PauseSandboxInstanceWithContextV2(ctx context.Context, request *PauseSandboxInstanceRequest) (int, string, error) {
+	if request == nil {
+		request = NewPauseSandboxInstanceRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "PauseSandboxInstance")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewPauseSandboxInstanceResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewResumeSandboxInstanceRequest() (request *ResumeSandboxInstanceRequest) {
+	request = &ResumeSandboxInstanceRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "ResumeSandboxInstance")
+	return
+}
+
+func NewResumeSandboxInstanceResponse() (response *ResumeSandboxInstanceResponse) {
+	response = &ResumeSandboxInstanceResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) ResumeSandboxInstance(request *ResumeSandboxInstanceRequest) string {
+	return c.ResumeSandboxInstanceWithContext(context.Background(), request)
+}
+
+func (c *Client) ResumeSandboxInstanceSend(request *ResumeSandboxInstanceRequest) (*ResumeSandboxInstanceResponse, error) {
+	statusCode, msg, err := c.ResumeSandboxInstanceWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct ResumeSandboxInstanceResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) ResumeSandboxInstanceWithContext(ctx context.Context, request *ResumeSandboxInstanceRequest) string {
+	if request == nil {
+		request = NewResumeSandboxInstanceRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "ResumeSandboxInstance")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewResumeSandboxInstanceResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) ResumeSandboxInstanceWithContextV2(ctx context.Context, request *ResumeSandboxInstanceRequest) (int, string, error) {
+	if request == nil {
+		request = NewResumeSandboxInstanceRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "ResumeSandboxInstance")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewResumeSandboxInstanceResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
 func NewCreateSandboxInstanceCommitRequest() (request *CreateSandboxInstanceCommitRequest) {
 	request = &CreateSandboxInstanceCommitRequest{
 		BaseRequest: &ksyunhttp.BaseRequest{},

@@ -5409,3 +5409,477 @@ func (c *Client) BatchModifyStructuredDataWithContextV2(ctx context.Context, req
 	}
 	return statusCode, msg, nil
 }
+func NewDescribeMemorySummaryStatsRequest() (request *DescribeMemorySummaryStatsRequest) {
+	request = &DescribeMemorySummaryStatsRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryStats")
+	return
+}
+
+func NewDescribeMemorySummaryStatsResponse() (response *DescribeMemorySummaryStatsResponse) {
+	response = &DescribeMemorySummaryStatsResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) DescribeMemorySummaryStats(request *DescribeMemorySummaryStatsRequest) string {
+	return c.DescribeMemorySummaryStatsWithContext(context.Background(), request)
+}
+
+func (c *Client) DescribeMemorySummaryStatsSend(request *DescribeMemorySummaryStatsRequest) (*DescribeMemorySummaryStatsResponse, error) {
+	statusCode, msg, err := c.DescribeMemorySummaryStatsWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct DescribeMemorySummaryStatsResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) DescribeMemorySummaryStatsWithContext(ctx context.Context, request *DescribeMemorySummaryStatsRequest) string {
+	if request == nil {
+		request = NewDescribeMemorySummaryStatsRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryStats")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDescribeMemorySummaryStatsResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) DescribeMemorySummaryStatsWithContextV2(ctx context.Context, request *DescribeMemorySummaryStatsRequest) (int, string, error) {
+	if request == nil {
+		request = NewDescribeMemorySummaryStatsRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryStats")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDescribeMemorySummaryStatsResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewListMemorySummaryUsersRequest() (request *ListMemorySummaryUsersRequest) {
+	request = &ListMemorySummaryUsersRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "ListMemorySummaryUsers")
+	return
+}
+
+func NewListMemorySummaryUsersResponse() (response *ListMemorySummaryUsersResponse) {
+	response = &ListMemorySummaryUsersResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) ListMemorySummaryUsers(request *ListMemorySummaryUsersRequest) string {
+	return c.ListMemorySummaryUsersWithContext(context.Background(), request)
+}
+
+func (c *Client) ListMemorySummaryUsersSend(request *ListMemorySummaryUsersRequest) (*ListMemorySummaryUsersResponse, error) {
+	statusCode, msg, err := c.ListMemorySummaryUsersWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct ListMemorySummaryUsersResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) ListMemorySummaryUsersWithContext(ctx context.Context, request *ListMemorySummaryUsersRequest) string {
+	if request == nil {
+		request = NewListMemorySummaryUsersRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "ListMemorySummaryUsers")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewListMemorySummaryUsersResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) ListMemorySummaryUsersWithContextV2(ctx context.Context, request *ListMemorySummaryUsersRequest) (int, string, error) {
+	if request == nil {
+		request = NewListMemorySummaryUsersRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "ListMemorySummaryUsers")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewListMemorySummaryUsersResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewDescribeMemorySummaryArtifactFieldsRequest() (request *DescribeMemorySummaryArtifactFieldsRequest) {
+	request = &DescribeMemorySummaryArtifactFieldsRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryArtifactFields")
+	return
+}
+
+func NewDescribeMemorySummaryArtifactFieldsResponse() (response *DescribeMemorySummaryArtifactFieldsResponse) {
+	response = &DescribeMemorySummaryArtifactFieldsResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) DescribeMemorySummaryArtifactFields(request *DescribeMemorySummaryArtifactFieldsRequest) string {
+	return c.DescribeMemorySummaryArtifactFieldsWithContext(context.Background(), request)
+}
+
+func (c *Client) DescribeMemorySummaryArtifactFieldsSend(request *DescribeMemorySummaryArtifactFieldsRequest) (*DescribeMemorySummaryArtifactFieldsResponse, error) {
+	statusCode, msg, err := c.DescribeMemorySummaryArtifactFieldsWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct DescribeMemorySummaryArtifactFieldsResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) DescribeMemorySummaryArtifactFieldsWithContext(ctx context.Context, request *DescribeMemorySummaryArtifactFieldsRequest) string {
+	if request == nil {
+		request = NewDescribeMemorySummaryArtifactFieldsRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryArtifactFields")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDescribeMemorySummaryArtifactFieldsResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) DescribeMemorySummaryArtifactFieldsWithContextV2(ctx context.Context, request *DescribeMemorySummaryArtifactFieldsRequest) (int, string, error) {
+	if request == nil {
+		request = NewDescribeMemorySummaryArtifactFieldsRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryArtifactFields")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDescribeMemorySummaryArtifactFieldsResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewDescribeMemorySummaryArtifactsRequest() (request *DescribeMemorySummaryArtifactsRequest) {
+	request = &DescribeMemorySummaryArtifactsRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryArtifacts")
+	return
+}
+
+func NewDescribeMemorySummaryArtifactsResponse() (response *DescribeMemorySummaryArtifactsResponse) {
+	response = &DescribeMemorySummaryArtifactsResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) DescribeMemorySummaryArtifacts(request *DescribeMemorySummaryArtifactsRequest) string {
+	return c.DescribeMemorySummaryArtifactsWithContext(context.Background(), request)
+}
+
+func (c *Client) DescribeMemorySummaryArtifactsSend(request *DescribeMemorySummaryArtifactsRequest) (*DescribeMemorySummaryArtifactsResponse, error) {
+	statusCode, msg, err := c.DescribeMemorySummaryArtifactsWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct DescribeMemorySummaryArtifactsResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) DescribeMemorySummaryArtifactsWithContext(ctx context.Context, request *DescribeMemorySummaryArtifactsRequest) string {
+	if request == nil {
+		request = NewDescribeMemorySummaryArtifactsRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryArtifacts")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDescribeMemorySummaryArtifactsResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) DescribeMemorySummaryArtifactsWithContextV2(ctx context.Context, request *DescribeMemorySummaryArtifactsRequest) (int, string, error) {
+	if request == nil {
+		request = NewDescribeMemorySummaryArtifactsRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummaryArtifacts")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDescribeMemorySummaryArtifactsResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewDescribeMemorySummaryRequest() (request *DescribeMemorySummaryRequest) {
+	request = &DescribeMemorySummaryRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummary")
+	return
+}
+
+func NewDescribeMemorySummaryResponse() (response *DescribeMemorySummaryResponse) {
+	response = &DescribeMemorySummaryResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) DescribeMemorySummary(request *DescribeMemorySummaryRequest) string {
+	return c.DescribeMemorySummaryWithContext(context.Background(), request)
+}
+
+func (c *Client) DescribeMemorySummarySend(request *DescribeMemorySummaryRequest) (*DescribeMemorySummaryResponse, error) {
+	statusCode, msg, err := c.DescribeMemorySummaryWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct DescribeMemorySummaryResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) DescribeMemorySummaryWithContext(ctx context.Context, request *DescribeMemorySummaryRequest) string {
+	if request == nil {
+		request = NewDescribeMemorySummaryRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummary")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDescribeMemorySummaryResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) DescribeMemorySummaryWithContextV2(ctx context.Context, request *DescribeMemorySummaryRequest) (int, string, error) {
+	if request == nil {
+		request = NewDescribeMemorySummaryRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "DescribeMemorySummary")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewDescribeMemorySummaryResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}
+func NewImportKcbaseDocumentsRequest() (request *ImportKcbaseDocumentsRequest) {
+	request = &ImportKcbaseDocumentsRequest{
+		BaseRequest: &ksyunhttp.BaseRequest{},
+	}
+	request.Init().WithApiInfo("aicp", APIVersion, "ImportKcbaseDocuments")
+	return
+}
+
+func NewImportKcbaseDocumentsResponse() (response *ImportKcbaseDocumentsResponse) {
+	response = &ImportKcbaseDocumentsResponse{
+		BaseResponse: &ksyunhttp.BaseResponse{},
+	}
+	return
+}
+
+func (c *Client) ImportKcbaseDocuments(request *ImportKcbaseDocumentsRequest) string {
+	return c.ImportKcbaseDocumentsWithContext(context.Background(), request)
+}
+
+func (c *Client) ImportKcbaseDocumentsSend(request *ImportKcbaseDocumentsRequest) (*ImportKcbaseDocumentsResponse, error) {
+	statusCode, msg, err := c.ImportKcbaseDocumentsWithContextV2(context.Background(), request)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:0 Err:%s] Request failed", err)
+	}
+	if statusCode < 200 || statusCode > 299 {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:Request failed] %s", statusCode, msg)
+	}
+
+	if msg == "" {
+		return nil, nil
+	}
+
+	var respStruct ImportKcbaseDocumentsResponse
+	err = respStruct.FromJsonString(msg)
+	if err != nil {
+		return nil, fmt.Errorf("[KsyunSDKError] [HttpCode:%d Err:%s] %s", statusCode, err.Error(), msg)
+	}
+	return &respStruct, nil
+}
+
+func (c *Client) ImportKcbaseDocumentsWithContext(ctx context.Context, request *ImportKcbaseDocumentsRequest) string {
+	if request == nil {
+		request = NewImportKcbaseDocumentsRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "ImportKcbaseDocuments")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewImportKcbaseDocumentsResponse()
+	err, msg := c.Send(request, response)
+	if err != nil {
+		return fmt.Sprintf("%+v\n", err)
+	}
+	return msg
+}
+
+func (c *Client) ImportKcbaseDocumentsWithContextV2(ctx context.Context, request *ImportKcbaseDocumentsRequest) (int, string, error) {
+	if request == nil {
+		request = NewImportKcbaseDocumentsRequest()
+	}
+	// 兼容字面量创建的 request，检查 BaseRequest 是否已初始化
+	if request.BaseRequest == nil {
+		request.BaseRequest = &ksyunhttp.BaseRequest{}
+		request.Init().WithApiInfo("aicp", APIVersion, "ImportKcbaseDocuments")
+	}
+	request.SetContext(ctx)
+	request.SetContentType("application/json")
+
+	response := NewImportKcbaseDocumentsResponse()
+	statusCode, msg, err := c.SendV2(request, response)
+	if err != nil {
+		return statusCode, "", err
+	}
+	return statusCode, msg, nil
+}

@@ -233,6 +233,18 @@ type CreateMcpServerMcpRuntimeConfig struct {
 	Resource     *CreateMcpServerMcpRuntimeConfigResource     `json:"Resource,omitempty" name:"Resource"`
 	Advanced     *CreateMcpServerMcpRuntimeConfigAdvanced     `json:"Advanced,omitempty" name:"Advanced"`
 }
+type CreateMcpServerNetworkConfigBackendServerUrls struct {
+	Ip   *string `json:"Ip,omitempty" name:"Ip"`
+	Port *int    `json:"Port,omitempty" name:"Port"`
+}
+type CreateMcpServerNetworkConfig struct {
+	VpcId             *string                                          `json:"VpcId,omitempty" name:"VpcId"`
+	SubnetId          *string                                          `json:"SubnetId,omitempty" name:"SubnetId"`
+	TerminalSubnetId  *string                                          `json:"TerminalSubnetId,omitempty" name:"TerminalSubnetId"`
+	SecurityGroupId   *string                                          `json:"SecurityGroupId,omitempty" name:"SecurityGroupId"`
+	AvailabilityZone  *string                                          `json:"AvailabilityZone,omitempty" name:"AvailabilityZone"`
+	BackendServerUrls []*CreateMcpServerNetworkConfigBackendServerUrls `json:"BackendServerUrls,omitempty" name:"BackendServerUrls"`
+}
 type UpdateDocumentMetadataOperationDataMetadataList struct {
 	Id    *string `json:"Id,omitempty" name:"Id"`
 	Name  *string `json:"Name,omitempty" name:"Name"`
@@ -249,6 +261,9 @@ type BatchModifyStructuredDataItemsValues struct {
 type BatchModifyStructuredDataItems struct {
 	Values *BatchModifyStructuredDataItemsValues `json:"Values,omitempty" name:"Values"`
 	RowId  *string                               `json:"RowId,omitempty" name:"RowId"`
+}
+type ImportKcbaseDocumentsKs3Credential struct {
+	Params *string `json:"Params,omitempty" name:"Params"`
 }
 
 type DescribeKnowledgeBaseModelsRequest struct {
@@ -1266,6 +1281,8 @@ type CreateMcpServerRequest struct {
 	McpRuntimeConfig       *CreateMcpServerMcpRuntimeConfig `json:"McpRuntimeConfig,omitempty" name:"McpRuntimeConfig"`
 	HttpApiConfig          *string                          `json:"HttpApiConfig,omitempty" name:"HttpApiConfig"`
 	McpType                *string                          `json:"McpType,omitempty" name:"McpType"`
+	AccessType             *string                          `json:"AccessType,omitempty" name:"AccessType"`
+	NetworkConfig          *CreateMcpServerNetworkConfig    `json:"NetworkConfig,omitempty" name:"NetworkConfig"`
 }
 
 func (r *CreateMcpServerRequest) ToJsonString() string {
@@ -2760,5 +2777,249 @@ func (r *BatchModifyStructuredDataResponse) ToJsonString() string {
 }
 
 func (r *BatchModifyStructuredDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeMemorySummaryStatsRequest struct {
+	*ksyunhttp.BaseRequest
+	MemoryCollectionId *string `json:"MemoryCollectionId,omitempty" name:"MemoryCollectionId"`
+	MemoryUserId       *string `json:"MemoryUserId,omitempty" name:"MemoryUserId"`
+}
+
+func (r *DescribeMemorySummaryStatsRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type DescribeMemorySummaryStatsResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId             *string `json:"RequestId" name:"RequestId"`
+	UserId                *string `json:"UserId" name:"UserId"`
+	ArtifactCount         *int    `json:"ArtifactCount" name:"ArtifactCount"`
+	LastArtifactUpdatedAt *int    `json:"LastArtifactUpdatedAt" name:"LastArtifactUpdatedAt"`
+	Kinds                 []struct {
+		Kind          *string `json:"Kind" name:"Kind"`
+		ArtifactCount *int    `json:"ArtifactCount" name:"ArtifactCount"`
+		Definitions   []struct {
+			DefinitionKey  *string `json:"DefinitionKey" name:"DefinitionKey"`
+			DefinitionName *string `json:"DefinitionName" name:"DefinitionName"`
+			ArtifactCount  *int    `json:"ArtifactCount" name:"ArtifactCount"`
+		} `json:"Definitions" name:"Definitions"`
+	} `json:"Kinds"`
+}
+
+func (r *DescribeMemorySummaryStatsResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *DescribeMemorySummaryStatsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type ListMemorySummaryUsersRequest struct {
+	*ksyunhttp.BaseRequest
+	MemoryCollectionId *string `json:"MemoryCollectionId,omitempty" name:"MemoryCollectionId"`
+	UserIdKeyword      *string `json:"UserIdKeyword,omitempty" name:"UserIdKeyword"`
+	SortBy             *string `json:"SortBy,omitempty" name:"SortBy"`
+	SortOrder          *string `json:"SortOrder,omitempty" name:"SortOrder"`
+	Page               *int    `json:"Page,omitempty" name:"Page"`
+	PageSize           *int    `json:"PageSize,omitempty" name:"PageSize"`
+}
+
+func (r *ListMemorySummaryUsersRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type ListMemorySummaryUsersResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Total     *int    `json:"Total" name:"Total"`
+	Items     []struct {
+		UserId                *string `json:"UserId" name:"UserId"`
+		ArtifactCount         *int    `json:"ArtifactCount" name:"ArtifactCount"`
+		LastArtifactUpdatedAt *int    `json:"LastArtifactUpdatedAt" name:"LastArtifactUpdatedAt"`
+	} `json:"Items"`
+}
+
+func (r *ListMemorySummaryUsersResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *ListMemorySummaryUsersResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeMemorySummaryArtifactFieldsRequest struct {
+	*ksyunhttp.BaseRequest
+	MemoryCollectionId *string `json:"MemoryCollectionId,omitempty" name:"MemoryCollectionId"`
+	Kind               *string `json:"Kind,omitempty" name:"Kind"`
+	DefinitionKey      *string `json:"DefinitionKey,omitempty" name:"DefinitionKey"`
+}
+
+func (r *DescribeMemorySummaryArtifactFieldsRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type DescribeMemorySummaryArtifactFieldsResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Items     []struct {
+		DefinitionKey *string `json:"DefinitionKey" name:"DefinitionKey"`
+		Kind          *string `json:"Kind" name:"Kind"`
+		Name          *string `json:"Name" name:"Name"`
+		Description   *string `json:"Description" name:"Description"`
+		Fields        struct {
+			Payload struct {
+				Name        *string `json:"Name" name:"Name"`
+				Description *string `json:"Description" name:"Description"`
+				Required    *bool   `json:"Required" name:"Required"`
+			} `json:"Payload"`
+		} `json:"Fields" name:"Fields"`
+	} `json:"Items"`
+}
+
+func (r *DescribeMemorySummaryArtifactFieldsResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *DescribeMemorySummaryArtifactFieldsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeMemorySummaryArtifactsRequest struct {
+	*ksyunhttp.BaseRequest
+	MemoryCollectionId *string `json:"MemoryCollectionId,omitempty" name:"MemoryCollectionId"`
+	MemoryUserId       *string `json:"MemoryUserId,omitempty" name:"MemoryUserId"`
+	Kind               *string `json:"Kind,omitempty" name:"Kind"`
+	DefinitionKey      *string `json:"DefinitionKey,omitempty" name:"DefinitionKey"`
+	Page               *int    `json:"Page,omitempty" name:"Page"`
+	PageSize           *int    `json:"PageSize,omitempty" name:"PageSize"`
+}
+
+func (r *DescribeMemorySummaryArtifactsRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type DescribeMemorySummaryArtifactsResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Total     *int    `json:"Total" name:"Total"`
+	Items     []struct {
+		InstanceId    *string `json:"InstanceId" name:"InstanceId"`
+		Namespace     *string `json:"Namespace" name:"Namespace"`
+		UserId        *string `json:"UserId" name:"UserId"`
+		DefinitionKey *string `json:"DefinitionKey" name:"DefinitionKey"`
+		Kind          *string `json:"Kind" name:"Kind"`
+		Title         *string `json:"Title" name:"Title"`
+		Payload       struct {
+			Rule      *string `json:"rule" name:"rule"`
+			Scope     *string `json:"scope" name:"scope"`
+			Rationale *string `json:"rationale" name:"rationale"`
+		} `json:"Payload" name:"Payload"`
+		SummaryText *string `json:"SummaryText" name:"SummaryText"`
+		Labels      struct {
+			Project *string `json:"project" name:"project"`
+		} `json:"Labels" name:"Labels"`
+		Status        *string  `json:"Status" name:"Status"`
+		Confidence    *float64 `json:"Confidence" name:"Confidence"`
+		EvidenceCount *int     `json:"EvidenceCount" name:"EvidenceCount"`
+		ValidFrom     *int     `json:"ValidFrom" name:"ValidFrom"`
+		ValidTo       *int     `json:"ValidTo" name:"ValidTo"`
+		VersionNo     *int     `json:"VersionNo" name:"VersionNo"`
+		CreatedAt     *int     `json:"CreatedAt" name:"CreatedAt"`
+		UpdatedAt     *int     `json:"UpdatedAt" name:"UpdatedAt"`
+	} `json:"Items"`
+}
+
+func (r *DescribeMemorySummaryArtifactsResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *DescribeMemorySummaryArtifactsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeMemorySummaryRequest struct {
+	*ksyunhttp.BaseRequest
+	MemoryCollectionId *string `json:"MemoryCollectionId,omitempty" name:"MemoryCollectionId"`
+	MemoryUserId       *string `json:"MemoryUserId,omitempty" name:"MemoryUserId"`
+	Kind               *string `json:"Kind,omitempty" name:"Kind"`
+	DefinitionKey      *string `json:"DefinitionKey,omitempty" name:"DefinitionKey"`
+}
+
+func (r *DescribeMemorySummaryRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type DescribeMemorySummaryResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId              *string `json:"RequestId" name:"RequestId"`
+	LastSummaryGeneratedAt *int    `json:"LastSummaryGeneratedAt" name:"LastSummaryGeneratedAt"`
+	LatestTaskId           *string `json:"LatestTaskId" name:"LatestTaskId"`
+	Items                  []struct {
+		DefinitionKey       *string `json:"DefinitionKey" name:"DefinitionKey"`
+		DefinitionName      *string `json:"DefinitionName" name:"DefinitionName"`
+		Kind                *string `json:"Kind" name:"Kind"`
+		SummaryText         *string `json:"SummaryText" name:"SummaryText"`
+		SourceArtifactCount *int    `json:"SourceArtifactCount" name:"SourceArtifactCount"`
+		SourceSnapshotAt    *int    `json:"SourceSnapshotAt" name:"SourceSnapshotAt"`
+		GeneratedAt         *int    `json:"GeneratedAt" name:"GeneratedAt"`
+	} `json:"Items"`
+}
+
+func (r *DescribeMemorySummaryResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *DescribeMemorySummaryResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type ImportKcbaseDocumentsRequest struct {
+	*ksyunhttp.BaseRequest
+	DatasetId                 *string                             `json:"DatasetId,omitempty" name:"DatasetId"`
+	SourceType                *string                             `json:"SourceType,omitempty" name:"SourceType"`
+	Ks3Paths                  []*string                           `json:"Ks3Paths,omitempty" name:"Ks3Paths"`
+	Ks3Files                  []*string                           `json:"Ks3Files,omitempty" name:"Ks3Files"`
+	WpsFiles                  []*string                           `json:"WpsFiles,omitempty" name:"WpsFiles"`
+	WpsUrls                   []*string                           `json:"WpsUrls,omitempty" name:"WpsUrls"`
+	Publinks                  []*string                           `json:"Publinks,omitempty" name:"Publinks"`
+	Ks3Credential             *ImportKcbaseDocumentsKs3Credential `json:"Ks3Credential,omitempty" name:"Ks3Credential"`
+	ParserId                  *string                             `json:"ParserId,omitempty" name:"ParserId"`
+	SecurityProcessingEnabled *bool                               `json:"SecurityProcessingEnabled,omitempty" name:"SecurityProcessingEnabled"`
+}
+
+func (r *ImportKcbaseDocumentsRequest) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+type ImportKcbaseDocumentsResponse struct {
+	*ksyunhttp.BaseResponse
+	RequestId *string `json:"RequestId" name:"RequestId"`
+	Documents []struct {
+		DocumentId    *string `json:"DocumentId" name:"DocumentId"`
+		Name          *string `json:"Name" name:"Name"`
+		Source        *string `json:"Source" name:"Source"`
+		DisplayStatus *string `json:"DisplayStatus" name:"DisplayStatus"`
+		Error         *string `json:"Error" name:"Error"`
+	} `json:"Documents"`
+}
+
+func (r *ImportKcbaseDocumentsResponse) ToJsonString() string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func (r *ImportKcbaseDocumentsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
